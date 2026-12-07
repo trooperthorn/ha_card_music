@@ -77,6 +77,7 @@ until the device confirms. If a device never confirms within
 poll), the expectation is dropped and the card shows device truth again.
 What you see during the pending window is intent, not confirmed state.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 The built card is delivered two ways, and HACS accepts either: as an
@@ -95,6 +96,7 @@ committed file ever drifts from a fresh build of the source.
 **Manual:** download `music-flow-card.js` from the latest release into
 `config/www/`, then add `/local/music-flow-card.js` as a dashboard
 resource of type JavaScript module.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
