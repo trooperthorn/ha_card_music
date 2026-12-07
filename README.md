@@ -86,7 +86,12 @@ committed `dist/music-flow-card.js` in the repository tree. HACS prefers
 the release asset and falls back to the committed dist; CI fails if the
 committed file ever drifts from a fresh build of the source.
 
-**HACS (custom repository):**
+**Marketplace (Home Assistant 2026.11 and later):** install the card
+from the Marketplace, which replaces HACS on these versions:
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=trooperthorn&repository=ha_card_music&category=plugin)
+
+**HACS (custom repository), Home Assistant before 2026.11:**
 
 1. HACS, three-dot menu, Custom repositories.
 2. Repository `https://github.com/trooperthorn/ha_card_music`, type
