@@ -473,9 +473,9 @@ var Ce = class {
 	_$AI(e) {
 		M(this, e);
 	}
-}, Oe = _.litHtmlPolyfillSupport;
-Oe?.(j, N), (_.litHtmlVersions ??= []).push("3.3.3");
-var ke = (e, t, n) => {
+};
+(0, _.litHtmlPolyfillSupport)?.(j, N), (_.litHtmlVersions ??= []).push("3.3.3");
+var Oe = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
@@ -492,7 +492,7 @@ var ke = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = ke(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Oe(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -504,17 +504,15 @@ var ke = (e, t, n) => {
 		return O;
 	}
 };
-I._$litElement$ = !0, I.finalized = !0, F.litElementHydrateSupport?.({ LitElement: I });
-var Ae = F.litElementPolyfillSupport;
-Ae?.({ LitElement: I }), (F.litElementVersions ??= []).push("4.2.2");
+I._$litElement$ = !0, I.finalized = !0, F.litElementHydrateSupport?.({ LitElement: I }), (0, F.litElementPolyfillSupport)?.({ LitElement: I }), (F.litElementVersions ??= []).push("4.2.2");
 // node_modules/@lit/reactive-element/decorators/property.js
-var je = {
+var ke = {
 	attribute: !0,
 	type: String,
 	converter: m,
 	reflect: !1,
 	hasChanged: h
-}, Me = (e = je, t, n) => {
+}, Ae = (e = ke, t, n) => {
 	let { kind: r, metadata: i } = n, a = globalThis.litPropertyMetadata.get(i);
 	if (a === void 0 && globalThis.litPropertyMetadata.set(i, a = /* @__PURE__ */ new Map()), r === "setter" && ((e = Object.create(e)).wrapped = !0), a.set(n.name, e), r === "accessor") {
 		let { name: r } = n;
@@ -538,7 +536,7 @@ var je = {
 	throw Error("Unsupported decorator location: " + r);
 };
 function L(e) {
-	return (t, n) => typeof n == "object" ? Me(e, t, n) : ((e, t, n) => {
+	return (t, n) => typeof n == "object" ? Ae(e, t, n) : ((e, t, n) => {
 		let r = t.hasOwnProperty(n);
 		return t.constructor.createProperty(n, e), r ? Object.getOwnPropertyDescriptor(t, n) : void 0;
 	})(e, t, n);
@@ -551,34 +549,34 @@ function R(e) {
 		attribute: !1
 	});
 }
-var Ne = {
+var je = {
 	input_link: "#2dd4cf",
 	channel_link: "#d946ef",
 	output_link: "#10b981"
-}, Pe = {
+}, Me = {
 	inputs: "Inputs",
 	channels: "Channels",
 	mixes: "Mixes",
 	outputs: "Outputs"
-}, Fe = /* @__PURE__ */ new Set([
+}, Ne = /* @__PURE__ */ new Set([
 	"off",
 	"standby",
 	"unavailable",
 	"unknown"
-]), Ie = /* @__PURE__ */ new Set(["unavailable", "unknown"]);
-function z(e, t) {
+]), Pe = /* @__PURE__ */ new Set(["unavailable", "unknown"]);
+function Fe(e, t) {
 	return `${e}:${t}`;
 }
-function Le(e) {
+function Ie(e) {
 	return `out:${e}`;
 }
+function Le(e) {
+	return e !== void 0 && !Ne.has(e.state);
+}
 function Re(e) {
-	return e !== void 0 && !Fe.has(e.state);
+	return e !== void 0 && !Pe.has(e.state);
 }
-function ze(e) {
-	return e !== void 0 && !Ie.has(e.state);
-}
-function Be(e, t, n) {
+function ze(e, t, n) {
 	if (e.feed_source) return e.feed_source;
 	let r = t.feed_aliases ?? [], i = n?.attributes.source_list;
 	if (Array.isArray(i)) {
@@ -587,23 +585,23 @@ function Be(e, t, n) {
 	}
 	return r[0];
 }
-function Ve(e, t, n) {
+function Be(e, t, n) {
 	let r = n?.attributes.source;
 	return typeof r != "string" || r === "" || r === "Unknown" ? !1 : e.feed_source ? r === e.feed_source : (t.feed_aliases ?? []).includes(r);
 }
-function B(e, t, n) {
+function z(e, t, n) {
 	return e ?? t?.attributes.friendly_name ?? n;
 }
-function V(e, t, n, r, i) {
+function B(e, t, n, r, i) {
 	return {
-		id: z(e, t),
+		id: Fe(e, t),
 		kind: e,
 		entity: t,
 		name: r,
 		icon: i,
 		subtitle: "",
 		found: n !== void 0,
-		available: ze(n),
+		available: Re(n),
 		inPath: !1,
 		partial: !1,
 		offPath: !1,
@@ -611,12 +609,12 @@ function V(e, t, n, r, i) {
 		muted: n?.attributes.is_volume_muted === !0
 	};
 }
-function He(e) {
+function V(e) {
 	let t = e?.attributes.volume_level;
 	return typeof t == "number" ? Math.round(t * 100) : void 0;
 }
-function Ue(e, t) {
-	let n = e.states[t.input.entity], r = V("input", t.input.entity, n, B(t.input.name, n, "Music Assistant"), t.input.icon ?? "mdi:music-box-multiple");
+function Ve(e, t) {
+	let n = e.states[t.input.entity], r = B("input", t.input.entity, n, z(t.input.name, n, "Music Assistant"), t.input.icon ?? "mdi:music-box-multiple");
 	if (!r.found) r.subtitle = "Entity not found";
 	else if (!r.available) r.subtitle = "Unavailable";
 	else if (n && n.state === "playing") {
@@ -625,25 +623,25 @@ function Ue(e, t) {
 	} else n && n.state === "paused" ? (r.subtitle = "Paused", r.inPath = !0) : r.subtitle = "Nothing playing · tap to browse";
 	return r;
 }
-function We(e, t) {
-	let n = e.states[t.channel.entity], r = V("channel", t.channel.entity, n, B(t.channel.name, n, "Chromecast"), t.channel.icon ?? "mdi:cast-audio");
+function He(e, t) {
+	let n = e.states[t.channel.entity], r = B("channel", t.channel.entity, n, z(t.channel.name, n, "Chromecast"), t.channel.icon ?? "mdi:cast-audio");
 	if (!r.found) r.subtitle = "Entity not found";
 	else if (!r.available) r.subtitle = "Unavailable";
 	else if (n && (n.state === "playing" || n.state === "paused")) {
 		r.inPath = !0;
-		let e = He(n), t = n.attributes.app_name, i = [];
+		let e = V(n), t = n.attributes.app_name, i = [];
 		typeof t == "string" && t.length > 0 && i.push(t), e !== void 0 && i.push(`Vol ${e}%`), r.subtitle = i.join(" · ") || "Streaming";
 	} else r.subtitle = "No signal";
 	return r;
 }
-function Ge(e, t, n, r) {
-	let i = n.overlay(r.entity, e.states[r.entity]), a = V("zone", r.entity, i, B(r.name, i, r.entity), r.icon ?? "mdi:speaker");
+function Ue(e, t, n, r) {
+	let i = n.overlay(r.entity, e.states[r.entity]), a = B("zone", r.entity, i, z(r.name, i, r.entity), r.icon ?? "mdi:speaker");
 	a.pending = n.has(r.entity);
-	let o = Re(i), s = Ve(r, t, i);
+	let o = Le(i), s = Be(r, t, i);
 	if (a.inPath = o && s, a.offPath = o && !s, !a.found) a.subtitle = "Entity not found";
 	else if (!a.available) a.subtitle = "Unavailable";
 	else if (a.inPath) {
-		let e = He(i);
+		let e = V(i);
 		a.subtitle = e === void 0 ? "On" : `Vol ${e}%`;
 	} else if (a.offPath) {
 		let e = i?.attributes.source;
@@ -651,16 +649,16 @@ function Ge(e, t, n, r) {
 	} else a.subtitle = "Off";
 	return a;
 }
-function Ke(e, t, n, r, i) {
-	let a = e.states[r.entity], o = V("group", r.entity, a, B(r.name, a, r.entity), r.icon ?? "mdi:speaker-multiple");
+function We(e, t, n, r, i) {
+	let a = e.states[r.entity], o = B("group", r.entity, a, z(r.name, a, r.entity), r.icon ?? "mdi:speaker-multiple");
 	o.pending = n.has(r.entity);
 	let s = (Array.isArray(a?.attributes.entity_id) ? a.attributes.entity_id : []).map((e) => i.get(e)).filter((e) => e !== void 0), c = s.filter((e) => e.inPath).length;
 	return o.memberTotal = s.length, o.memberActive = c, o.members = s.map((e) => e.id), o.inPath = s.length > 0 && c === s.length, o.partial = c > 0 && c < s.length, o.subtitle = o.found ? s.length === 0 ? "No configured member zones" : o.inPath ? `All ${s.length} zones on` : o.partial ? `${c} of ${s.length} zones on` : "Off" : "Entity not found", o;
 }
-function qe(e, t, n, r) {
-	let i = n.overlay(r.entity, e.states[r.entity]), a = V("master", r.entity, i, B(r.name, i, r.entity), r.icon ?? "mdi:speaker-multiple");
+function Ge(e, t, n, r) {
+	let i = n.overlay(r.entity, e.states[r.entity]), a = B("master", r.entity, i, z(r.name, i, r.entity), r.icon ?? "mdi:speaker-multiple");
 	a.pending = n.has(r.entity);
-	let o = Re(i), s = Ve(r, t, i);
+	let o = Le(i), s = Be(r, t, i);
 	if (a.inPath = o && s, a.offPath = o && !s, !a.found) a.subtitle = "Entity not found";
 	else if (!a.available) a.subtitle = "Unavailable";
 	else if (a.inPath) a.subtitle = "Takeover active · all unit zones";
@@ -670,18 +668,18 @@ function qe(e, t, n, r) {
 	} else a.subtitle = "Takeover · enables whole unit";
 	return a;
 }
-function Je(e, t, n, r) {
+function Ke(e, t, n, r) {
 	let i = t.overlay(n.entity, e.states[n.entity]), a = typeof i?.attributes.volume_level == "number" ? i.attributes.volume_level : 0, o = typeof i?.attributes.supported_features == "number" ? i.attributes.supported_features : 0, s = n.volume?.display ?? "percent", c = "";
 	if (s === "raw" && n.volume?.max) c = `${Math.round(a * n.volume.max)}/${n.volume.max}`;
 	else if (s === "db") {
 		let t = n.volume?.entity ? e.states[n.volume.entity] : void 0;
-		if (t && !Ie.has(t.state)) {
+		if (t && !Pe.has(t.state)) {
 			let e = t.attributes.unit_of_measurement ?? "dB";
 			c = `${t.state} ${e}`;
 		}
 	}
 	return {
-		id: Le(n.entity),
+		id: Ie(n.entity),
 		zoneId: r.id,
 		entity: n.entity,
 		name: r.name,
@@ -694,16 +692,16 @@ function Je(e, t, n, r) {
 		hasMute: !!(o & 8)
 	};
 }
-function Ye(e, t, n) {
-	let r = Ue(e, t), i = We(e, t), a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map();
-	for (let r of t.zones) a.set(r.entity, Ge(e, t, n, r)), o.set(r.entity, r);
+function qe(e, t, n) {
+	let r = Ve(e, t), i = He(e, t), a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map();
+	for (let r of t.zones) a.set(r.entity, Ue(e, t, n, r)), o.set(r.entity, r);
 	let s = [...a.values()];
-	for (let r of t.groups ?? []) s.push(Ke(e, t, n, r, a));
-	for (let r of t.masters ?? []) s.push(qe(e, t, n, r));
+	for (let r of t.groups ?? []) s.push(We(e, t, n, r, a));
+	for (let r of t.masters ?? []) s.push(Ge(e, t, n, r));
 	let c = [];
 	for (let [t, r] of a) if (r.inPath) {
 		let i = o.get(t);
-		i && c.push(Je(e, n, i, r));
+		i && c.push(Ke(e, n, i, r));
 	}
 	let l = [], u = r.inPath && i.inPath;
 	l.push({
@@ -735,7 +733,7 @@ function Ye(e, t, n) {
 		links: l
 	};
 }
-function Xe(e, t) {
+function Je(e, t) {
 	if (t === null) return null;
 	let n = /* @__PURE__ */ new Set(), r = [e.input.id, e.channel.id], i = (t) => {
 		n.add(t);
@@ -759,27 +757,27 @@ function Xe(e, t) {
 	return null;
 }
 // src/actions.ts
-var Ze = 300;
-function Qe(e) {
+var Ye = 300;
+function Xe(e) {
 	return new Promise((t) => setTimeout(t, e));
 }
 async function H(e, t, n, r, i) {
-	let a = Be(n, r, e.states[n.entity]);
+	let a = ze(n, r, e.states[n.entity]);
 	t.set(n.entity, a ? {
 		state: "on",
 		source: a
-	} : { state: "on" }, i, Date.now()), await e.callService("media_player", "turn_on", { entity_id: n.entity }), a && (await Qe(Ze), await e.callService("media_player", "select_source", {
+	} : { state: "on" }, i, Date.now()), await e.callService("media_player", "turn_on", { entity_id: n.entity }), a && (await Xe(Ye), await e.callService("media_player", "select_source", {
 		entity_id: n.entity,
 		source: a
 	}));
 }
-async function $e(e, t, n, r) {
+async function Ze(e, t, n, r) {
 	t.set(n, { state: "off" }, r, Date.now()), await e.callService("media_player", "turn_off", { entity_id: n });
 }
-async function et(e, t, n, r, i, a) {
-	i.inPath ? await $e(e, t, r.entity, a) : await H(e, t, r, n, a);
+async function Qe(e, t, n, r, i, a) {
+	i.inPath ? await Ze(e, t, r.entity, a) : await H(e, t, r, n, a);
 }
-async function tt(e, t, n, r, i, a, o) {
+async function $e(e, t, n, r, i, a, o) {
 	let s = e.states[r], c = Array.isArray(s?.attributes.entity_id) ? s.attributes.entity_id : [];
 	if (i.inPath) {
 		t.set(r, { state: "off" }, o, Date.now());
@@ -795,23 +793,23 @@ async function tt(e, t, n, r, i, a, o) {
 	t.set(r, { state: "on" }, o, Date.now());
 	for (let r of l) await H(e, t, r, n, o);
 }
-async function nt(e, t, n, r, i, a) {
-	i.inPath ? await $e(e, t, r.entity, a) : await H(e, t, r, n, a);
+async function et(e, t, n, r, i, a) {
+	i.inPath ? await Ze(e, t, r.entity, a) : await H(e, t, r, n, a);
 }
-async function rt(e, t, n, r, i) {
+async function tt(e, t, n, r, i) {
 	let a = Math.min(1, Math.max(0, r));
 	t.set(n, { volume_level: a }, i, Date.now()), await e.callService("media_player", "volume_set", {
 		entity_id: n,
 		volume_level: a
 	});
 }
-async function it(e, t, n, r, i) {
+async function nt(e, t, n, r, i) {
 	t.set(n, { is_volume_muted: !r }, i, Date.now()), await e.callService("media_player", "volume_mute", {
 		entity_id: n,
 		is_volume_muted: !r
 	});
 }
-async function at(e, t, n, r) {
+async function rt(e, t, n, r) {
 	await e.callService("media_player", "play_media", {
 		entity_id: t,
 		media_content_id: n,
@@ -819,7 +817,7 @@ async function at(e, t, n, r) {
 	});
 }
 // src/config.ts
-var ot = /* @__PURE__ */ new Set([
+var it = /* @__PURE__ */ new Set([
 	"type",
 	"title",
 	"input",
@@ -835,7 +833,7 @@ var ot = /* @__PURE__ */ new Set([
 	"layout_options",
 	"grid_options",
 	"visibility"
-]), st = /* @__PURE__ */ new Set([
+]), at = /* @__PURE__ */ new Set([
 	"percent",
 	"db",
 	"raw"
@@ -852,19 +850,19 @@ function G(e, t, n, r) {
 function K(e, t, n) {
 	e.name !== void 0 && !W(e.name) && n.push(`${t}.name: must be a non-empty string`), e.icon !== void 0 && !W(e.icon) && n.push(`${t}.icon: must be a non-empty string`);
 }
-function ct(e, t, n) {
+function ot(e, t, n) {
 	if (e === void 0) return;
 	if (!U(e)) {
 		n.push(`${t}: must be a mapping with display/entity/max`);
 		return;
 	}
 	let r = e.display ?? "percent";
-	return typeof r == "string" && st.has(r) || n.push(`${t}.display: must be one of percent, db, raw`), r === "db" && e.entity !== void 0 && G(e.entity, "number", `${t}.entity`, n), r === "raw" && (typeof e.max != "number" || e.max <= 0) && n.push(`${t}.max: display "raw" requires a positive max (38 for Monoprice)`), e;
+	return typeof r == "string" && at.has(r) || n.push(`${t}.display: must be one of percent, db, raw`), r === "db" && e.entity !== void 0 && G(e.entity, "number", `${t}.entity`, n), r === "raw" && (typeof e.max != "number" || e.max <= 0) && n.push(`${t}.max: display "raw" requires a positive max (38 for Monoprice)`), e;
 }
-function lt(e) {
+function st(e) {
 	let t = [];
 	if (!U(e)) return { errors: ["configuration must be a YAML mapping"] };
-	for (let n of Object.keys(e)) ot.has(n) || t.push(`unknown option "${n}" (typo?)`);
+	for (let n of Object.keys(e)) it.has(n) || t.push(`unknown option "${n}" (typo?)`);
 	e.title !== void 0 && !W(e.title) && t.push("title: must be a non-empty string"), U(e.input) ? (G(e.input.entity, "media_player", "input.entity", t), K(e.input, "input", t)) : t.push("input: required, with input.entity set to the Music Assistant player"), U(e.channel) ? (G(e.channel.entity, "media_player", "channel.entity", t), K(e.channel, "channel", t)) : t.push("channel: required, with channel.entity set to the Chromecast player");
 	let n;
 	e.feed_aliases !== void 0 && (!Array.isArray(e.feed_aliases) || e.feed_aliases.length === 0 || !e.feed_aliases.every(W) ? t.push("feed_aliases: must be a non-empty list of source names") : n = e.feed_aliases.map((e) => e.trim()));
@@ -873,7 +871,7 @@ function lt(e) {
 	else {
 		e.zones.forEach((e, i) => {
 			let a = `zones[${i}]`;
-			U(e) ? (G(e.entity, "media_player", `${a}.entity`, t), K(e, a, t), e.feed_source !== void 0 && !W(e.feed_source) && t.push(`${a}.feed_source: must be a non-empty source name`), e.feed_source === void 0 && n === void 0 && t.push(`${a}: needs feed_source, or set top-level feed_aliases covering this device`), ct(e.volume, `${a}.volume`, t), r.push(e)) : t.push(`${a}: must be a mapping`);
+			U(e) ? (G(e.entity, "media_player", `${a}.entity`, t), K(e, a, t), e.feed_source !== void 0 && !W(e.feed_source) && t.push(`${a}.feed_source: must be a non-empty source name`), e.feed_source === void 0 && n === void 0 && t.push(`${a}: needs feed_source, or set top-level feed_aliases covering this device`), ot(e.volume, `${a}.volume`, t), r.push(e)) : t.push(`${a}: must be a mapping`);
 		});
 		let i = /* @__PURE__ */ new Set();
 		for (let e of r) typeof e.entity == "string" && (i.has(e.entity) && t.push(`zones: duplicate entity "${e.entity}"`), i.add(e.entity));
@@ -899,7 +897,7 @@ function lt(e) {
 		errors: []
 	};
 }
-function ut(e) {
+function ct(e) {
 	let t = [e.input.entity, e.channel.entity];
 	for (let n of e.zones) t.push(n.entity), n.volume?.entity && t.push(n.volume.entity);
 	for (let n of e.groups ?? []) t.push(n.entity);
@@ -907,7 +905,7 @@ function ut(e) {
 	return t;
 }
 // src/editor-form.ts
-var dt = (e, t) => ({
+var lt = (e, t) => ({
 	name: e,
 	type: "expandable",
 	title: t,
@@ -927,13 +925,13 @@ var dt = (e, t) => ({
 			selector: { icon: {} }
 		}]
 	}]
-}), ft = [
+}), ut = [
 	{
 		name: "title",
 		selector: { text: {} }
 	},
-	dt("input", "Input (Music Assistant player)"),
-	dt("channel", "Channel (Chromecast player)"),
+	lt("input", "Input (Music Assistant player)"),
+	lt("channel", "Channel (Chromecast player)"),
 	{
 		name: "feed_aliases",
 		selector: { text: { multiple: !0 } }
@@ -974,7 +972,7 @@ var dt = (e, t) => ({
 			selector: { text: {} }
 		}))
 	}
-], pt = {
+], dt = {
 	title: "Title",
 	entity: "Entity",
 	name: "Name",
@@ -988,24 +986,24 @@ var dt = (e, t) => ({
 	input_link: "Source to stream",
 	channel_link: "Stream to zone",
 	output_link: "Zone to output"
-}, mt = {
+}, ft = {
 	feed_aliases: "Source names that count as the Chromecast feed on any device. Zones, groups, and masters are configured in YAML.",
 	optimistic_ttl: "Milliseconds before an unconfirmed optimistic value is discarded (default 8000)."
 };
-function ht() {
+function pt() {
 	return {
-		schema: ft,
-		computeLabel: (e) => pt[e.name],
-		computeHelper: (e) => mt[e.name]
+		schema: ut,
+		computeLabel: (e) => dt[e.name],
+		computeHelper: (e) => ft[e.name]
 	};
 }
-function gt(e) {
+function mt(e) {
 	let t = (e?.zones?.length ?? 1) + (e?.groups?.length ?? 0) + (e?.masters?.length ?? 0);
 	return Math.max(4, 3 + Math.ceil(t * 1.5));
 }
 // src/model/optimistic.ts
-var _t = .03;
-function vt(e, t) {
+var ht = .03;
+function gt(e, t) {
 	if (e.state !== void 0) {
 		if (e.state === "on") {
 			if ([
@@ -1019,11 +1017,11 @@ function vt(e, t) {
 	if (e.source !== void 0 && t.attributes.source !== e.source) return !1;
 	if (e.volume_level !== void 0) {
 		let n = t.attributes.volume_level;
-		if (typeof n != "number" || Math.abs(n - e.volume_level) > _t) return !1;
+		if (typeof n != "number" || Math.abs(n - e.volume_level) > ht) return !1;
 	}
 	return e.is_volume_muted === void 0 || t.attributes.is_volume_muted === e.is_volume_muted;
 }
-var yt = class {
+var _t = class {
 	constructor() {
 		this.entries = /* @__PURE__ */ new Map();
 	}
@@ -1041,7 +1039,7 @@ var yt = class {
 	reconcile(e, t) {
 		for (let [n, r] of this.entries) {
 			let i = e.states[n];
-			(i && vt(r.expect, i) || t - r.setAt > r.ttl) && this.entries.delete(n);
+			(i && gt(r.expect, i) || t - r.setAt > r.ttl) && this.entries.delete(n);
 		}
 	}
 	has(e) {
@@ -1070,21 +1068,21 @@ var yt = class {
 	}
 };
 // src/ha-helpers.ts
-function bt(e, t, n, r) {
+function vt(e, t, n, r) {
 	let i = {
 		type: "media_player/browse_media",
 		entity_id: t
 	};
 	return n !== void 0 && (i.media_content_id = n), r !== void 0 && (i.media_content_type = r), e.callWS(i);
 }
-function xt(e, t) {
+function yt(e, t) {
 	e.dispatchEvent(new CustomEvent("hass-more-info", {
 		detail: { entityId: t },
 		bubbles: !0,
 		composed: !0
 	}));
 }
-function St(e, t) {
+function bt(e, t) {
 	let n;
 	return (...r) => {
 		n !== void 0 && clearTimeout(n), n = setTimeout(() => {
@@ -1092,17 +1090,17 @@ function St(e, t) {
 		}, t);
 	};
 }
-var Ct = 500, wt = 10;
-function Tt(e, t, n) {
+var xt = 500, St = 10;
+function Ct(e, t, n) {
 	let r, i = !1, a = 0, o = 0, s = () => {
 		r !== void 0 && (clearTimeout(r), r = void 0);
 	};
 	e.addEventListener("pointerdown", (e) => {
 		i = !1, a = e.clientX, o = e.clientY, n && (s(), r = setTimeout(() => {
 			i = !0, n();
-		}, Ct));
+		}, xt));
 	}), e.addEventListener("pointermove", (e) => {
-		(Math.abs(e.clientX - a) > wt || Math.abs(e.clientY - o) > wt) && s();
+		(Math.abs(e.clientX - a) > St || Math.abs(e.clientY - o) > St) && s();
 	}), e.addEventListener("pointerup", s), e.addEventListener("pointerleave", s), e.addEventListener("pointercancel", s), e.addEventListener("click", (e) => {
 		i ? (e.stopPropagation(), e.preventDefault(), i = !1) : t();
 	});
@@ -1121,7 +1119,7 @@ var q = o`
     --mfc-warn: var(--warning-color, #f59e0b);
     --mfc-error: var(--error-color, #ef4444);
   }
-`, Et = o`
+`, wt = o`
   .pill {
     display: inline-flex;
     align-items: center;
@@ -1138,9 +1136,9 @@ var q = o`
   }
 `;
 // src/view/legend.ts
-function Dt(e) {
+function Tt(e) {
 	let t = {
-		...Ne,
+		...je,
 		...e
 	}, n = (e, t, n = !1) => D`
     <span class="legend-item">
@@ -1169,7 +1167,7 @@ function Dt(e) {
     </div>
   `;
 }
-// \0@oxc-project+runtime@0.155.0/helpers/esm/decorate.js
+// \0@oxc-project+runtime@0.160.0/helpers/esm/decorate.js
 function J(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -1177,7 +1175,7 @@ function J(e, t, n, r) {
 	return i > 3 && a && Object.defineProperty(t, n, a), a;
 }
 // src/view/browse-panel.ts
-var Ot, Y = class extends I {
+var Et, Y = class extends I {
 	constructor(...e) {
 		super(...e), this.entity = "", this.stack = [], this.loading = !1, this.error = null;
 	}
@@ -1190,7 +1188,7 @@ var Ot, Y = class extends I {
 	async load(e) {
 		this.loading = !0, this.error = null;
 		try {
-			let t = await bt(this.hass, this.entity, e?.media_content_id, e?.media_content_type);
+			let t = await vt(this.hass, this.entity, e?.media_content_id, e?.media_content_type);
 			this.stack = [...this.stack, {
 				title: t.title || e?.title || "Media",
 				item: t,
@@ -1259,7 +1257,7 @@ var Ot, Y = class extends I {
 		return this.addEventListener("click", () => this.close()), e;
 	}
 };
-Ot = Y, Ot.styles = [q, o`
+Et = Y, Et.styles = [q, o`
       :host {
         position: absolute;
         inset: 0;
@@ -1364,9 +1362,9 @@ Ot = Y, Ot.styles = [q, o`
       }
     `], J([L({ attribute: !1 })], Y.prototype, "hass", void 0), J([L()], Y.prototype, "entity", void 0), J([R()], Y.prototype, "stack", void 0), J([R()], Y.prototype, "loading", void 0), J([R()], Y.prototype, "error", void 0), customElements.define("mfc-browse", Y);
 // src/view/links-overlay.ts
-function kt(e, t) {
+function Dt(e, t) {
 	let n = {
-		...Ne,
+		...je,
 		...t
 	};
 	switch (e.kind) {
@@ -1375,8 +1373,8 @@ function kt(e, t) {
 		case "output": return n.output_link;
 	}
 }
-function At(e, t, n) {
-	let { x1: r, y1: i, x2: a, y2: o } = e, s = Math.max(24, (a - r) / 2), c = `M ${r} ${i} C ${r + s} ${i}, ${a - s} ${o}, ${a} ${o}`, l = t === "path", u = l ? kt(e.link, n) : "var(--mfc-idle-link)";
+function Ot(e, t, n) {
+	let { x1: r, y1: i, x2: a, y2: o } = e, s = Math.max(24, (a - r) / 2), c = `M ${r} ${i} C ${r + s} ${i}, ${a - s} ${o}, ${a} ${o}`, l = t === "path", u = l ? Dt(e.link, n) : "var(--mfc-idle-link)";
 	return ye`
     <g opacity=${t === "faded" ? .35 : 1}>
       <path
@@ -1395,12 +1393,12 @@ function At(e, t, n) {
   `;
 }
 // src/view/node-card.ts
-var jt, X = class extends I {
+var kt, X = class extends I {
 	constructor(...e) {
 		super(...e), this.dimmed = !1, this.selected = !1;
 	}
 	firstUpdated() {
-		Tt(this, () => {
+		Ct(this, () => {
 			!this.node.found || !this.node.available ? this.node.found && this.emit("node-more-info") : this.emit("node-tap");
 		}, () => this.emit("node-more-info"));
 	}
@@ -1438,7 +1436,7 @@ var jt, X = class extends I {
     `;
 	}
 };
-jt = X, jt.styles = [q, o`
+kt = X, kt.styles = [q, o`
       :host {
         display: block;
       }
@@ -1551,7 +1549,7 @@ jt = X, jt.styles = [q, o`
       }
     `], J([L({ attribute: !1 })], X.prototype, "node", void 0), J([L({ type: Boolean })], X.prototype, "dimmed", void 0), J([L({ type: Boolean })], X.prototype, "selected", void 0), customElements.define("mfc-node", X);
 // src/view/output-row.ts
-var Mt, Z = class extends I {
+var At, Z = class extends I {
 	constructor(...e) {
 		super(...e), this.dimmed = !1, this.selected = !1;
 	}
@@ -1617,7 +1615,7 @@ var Mt, Z = class extends I {
     `;
 	}
 };
-Mt = Z, Mt.styles = [q, o`
+At = Z, At.styles = [q, o`
       :host {
         display: block;
       }
@@ -1701,7 +1699,7 @@ Mt = Z, Mt.styles = [q, o`
       }
     `], J([L({ attribute: !1 })], Z.prototype, "row", void 0), J([L({ type: Boolean })], Z.prototype, "dimmed", void 0), J([L({ type: Boolean })], Z.prototype, "selected", void 0), customElements.define("mfc-output", Z);
 // src/view/graph-view.ts
-var Nt, Q = class extends I {
+var jt, Q = class extends I {
 	constructor(...e) {
 		super(...e), this.closure = null, this.selection = null, this.anchors = null, this.measureQueued = !1;
 	}
@@ -1777,13 +1775,13 @@ var Nt, Q = class extends I {
 	}
 	render() {
 		let e = {
-			...Pe,
+			...Me,
 			...this.columns
 		}, t = this.model;
 		return D`
       <div class="wrap">
         <svg class="links" aria-hidden="true">
-          ${this.measuredLinks().map((e) => At(e, this.emphasis(e), this.colors))}
+          ${this.measuredLinks().map((e) => Ot(e, this.emphasis(e), this.colors))}
         </svg>
         <div class="grid">
           <div class="col">
@@ -1832,9 +1830,9 @@ var Nt, Q = class extends I {
     `;
 	}
 };
-Nt = Q, Nt.styles = [
+jt = Q, jt.styles = [
 	q,
-	Et,
+	wt,
 	o`
       :host {
         display: block;
@@ -1882,28 +1880,28 @@ Nt = Q, Nt.styles = [
     `
 ], J([L({ attribute: !1 })], Q.prototype, "model", void 0), J([L({ attribute: !1 })], Q.prototype, "closure", void 0), J([L({ attribute: !1 })], Q.prototype, "colors", void 0), J([L({ attribute: !1 })], Q.prototype, "columns", void 0), J([L({ attribute: !1 })], Q.prototype, "selection", void 0), J([R()], Q.prototype, "anchors", void 0), customElements.define("mfc-graph", Q);
 // src/music-flow-card.ts
-var Pt, $ = class extends I {
+var Mt, $ = class extends I {
 	constructor(...e) {
-		super(...e), this.selection = null, this.browsing = !1, this.pending = new yt(), this.watched = [], this.debouncedVolume = St((e, t) => {
-			this._hass && this.config && rt(this._hass, this.pending, e, t, this.ttl());
+		super(...e), this.selection = null, this.browsing = !1, this.pending = new _t(), this.watched = [], this.debouncedVolume = bt((e, t) => {
+			this._hass && this.config && tt(this._hass, this.pending, e, t, this.ttl());
 		}, 250), this.onKeyDown = (e) => {
 			e.key === "Escape" && (this.selection = null, this.browsing = !1);
 		};
 	}
 	setConfig(e) {
-		let t = lt(e);
+		let t = st(e);
 		if (!t.config) throw Error(`music-flow-card configuration problems:\n- ${t.errors.join("\n- ")}`);
-		this.config = t.config, this.watched = ut(t.config), this.pending.clear(), this.selection = null, this.refresh();
+		this.config = t.config, this.watched = ct(t.config), this.pending.clear(), this.selection = null, this.refresh();
 	}
 	set hass(e) {
 		let t = this._hass;
 		this._hass = e, this.config && (this.pending.reconcile(e, Date.now()), (t === void 0 || this.watched.some((n) => t.states[n] !== e.states[n])) && this.refresh());
 	}
 	getCardSize() {
-		return gt(this.config);
+		return mt(this.config);
 	}
 	static getConfigForm() {
-		return ht();
+		return pt();
 	}
 	getGridOptions() {
 		return {
@@ -1923,10 +1921,10 @@ var Pt, $ = class extends I {
 		return this.config?.optimistic_ttl ?? 8e3;
 	}
 	refresh() {
-		this._hass && this.config && (this.model = Ye(this._hass, this.config, this.pending)), this.schedulePendingSweep();
+		this._hass && this.config && (this.model = qe(this._hass, this.config, this.pending)), this.schedulePendingSweep();
 	}
 	schedulePendingSweep() {
-		this.pendingSweep !== void 0 && (clearTimeout(this.pendingSweep), this.pendingSweep = void 0), !this.pending.isEmpty() && (this.pendingSweep = setTimeout(() => {
+		this.pendingSweep !== void 0 && (clearTimeout(this.pendingSweep), this.pendingSweep = void 0), this.pending.isEmpty() || (this.pendingSweep = setTimeout(() => {
 			this.pendingSweep = void 0, this._hass && (this.pending.reconcile(this._hass, Date.now()), this.refresh());
 		}, this.ttl() + 250));
 	}
@@ -1961,11 +1959,11 @@ var Pt, $ = class extends I {
 		let a = this.ttl();
 		if (i.kind === "zone") {
 			let e = n.zones.find((e) => e.entity === i.entity);
-			e && et(t, this.pending, n, e, i, a).then(() => this.refresh());
-		} else if (i.kind === "group") tt(t, this.pending, n, i.entity, i, this.zoneNodesByEntity(), a).then(() => this.refresh());
+			e && Qe(t, this.pending, n, e, i, a).then(() => this.refresh());
+		} else if (i.kind === "group") $e(t, this.pending, n, i.entity, i, this.zoneNodesByEntity(), a).then(() => this.refresh());
 		else if (i.kind === "master") {
 			let e = (n.masters ?? []).find((e) => e.entity === i.entity);
-			e && nt(t, this.pending, n, e, i, a).then(() => this.refresh());
+			e && et(t, this.pending, n, e, i, a).then(() => this.refresh());
 		}
 		this.refresh();
 	}
@@ -1975,28 +1973,28 @@ var Pt, $ = class extends I {
 	render() {
 		let e = this.model, t = this.config;
 		if (!e || !t || !this._hass) return D`<div class="card">Waiting for Home Assistant state…</div>`;
-		let n = Xe(e, this.selection);
+		let n = Je(e, this.selection);
 		return D`
       <div
         class="card"
         @node-tap=${(e) => this.onNodeTap(e.detail.id)}
         @node-more-info=${(e) => {
 			let t = e.detail.id.split(":").slice(1).join(":");
-			xt(this, t);
+			yt(this, t);
 		}}
         @output-select=${(e) => this.onOutputSelect(e.detail.id)}
-        @output-more-info=${(e) => xt(this, e.detail.entity)}
+        @output-more-info=${(e) => yt(this, e.detail.entity)}
         @output-volume=${(e) => {
 			this.debouncedVolume(e.detail.entity, e.detail.level);
 		}}
         @output-mute=${(e) => {
-			this._hass && (it(this._hass, this.pending, e.detail.entity, e.detail.muted, this.ttl()).then(() => this.refresh()), this.refresh());
+			this._hass && (nt(this._hass, this.pending, e.detail.entity, e.detail.muted, this.ttl()).then(() => this.refresh()), this.refresh());
 		}}
         @browse-close=${() => {
 			this.browsing = !1;
 		}}
         @browse-play=${(e) => {
-			this.browsing = !1, this._hass && this.config && at(this._hass, this.config.input.entity, e.detail.contentId, e.detail.contentType);
+			this.browsing = !1, this._hass && this.config && rt(this._hass, this.config.input.entity, e.detail.contentId, e.detail.contentType);
 		}}
       >
         <div class="header">
@@ -2020,7 +2018,7 @@ var Pt, $ = class extends I {
           .columns=${t.columns}
           .selection=${this.selection}
         ></mfc-graph>
-        ${Dt(t.colors)}
+        ${Tt(t.colors)}
         ${this.browsing ? D`
               <mfc-browse
                 .hass=${this._hass}
@@ -2031,9 +2029,9 @@ var Pt, $ = class extends I {
     `;
 	}
 };
-Pt = $, Pt.styles = [
+Mt = $, Mt.styles = [
 	q,
-	Et,
+	wt,
 	o`
       :host {
         display: block;
@@ -2090,4 +2088,4 @@ Pt = $, Pt.styles = [
 	description: "Audio Flow style routing: Music Assistant source, Chromecast stream, Yamaha and Monoprice zones, active outputs with volume.",
 	documentationURL: "https://github.com/trooperthorn/ha_card_music"
 }), console.info("%c MUSIC-FLOW-CARD %c v2026.11.22.3 ", "background: #444; color: #fff; border-radius: 3px 0 0 3px; padding: 2px 0;", "background: #10b981; color: #fff; border-radius: 0 3px 3px 0; padding: 2px 0;");
-export { $ as MusicFlowCard, z as nodeId };
+export { $ as MusicFlowCard, Fe as nodeId };
