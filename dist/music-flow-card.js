@@ -2087,5 +2087,5 @@ Mt = $, Mt.styles = [
 	name: "Music Flow Card",
 	description: "Audio Flow style routing: Music Assistant source, Chromecast stream, Yamaha and Monoprice zones, active outputs with volume.",
 	documentationURL: "https://github.com/trooperthorn/ha_card_music"
-}), console.info("%c MUSIC-FLOW-CARD %c v2026.12.08.2 ", "background: #444; color: #fff; border-radius: 3px 0 0 3px; padding: 2px 0;", "background: #10b981; color: #fff; border-radius: 0 3px 3px 0; padding: 2px 0;");
+}), console.info("%c MUSIC-FLOW-CARD %c v2026.12.08.3 ", "background: #444; color: #fff; border-radius: 3px 0 0 3px; padding: 2px 0;", "background: #10b981; color: #fff; border-radius: 0 3px 3px 0; padding: 2px 0;");
 export { $ as MusicFlowCard, Fe as nodeId };
